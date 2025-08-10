@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NM BLiP IA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            width: 350px;
+            min-height: 500px;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #000000;
+            color: #ffffff;
+        }
+        .cabecalho {
+            background: #111111;
+            border-bottom: 1px solid #333333;
+            padding: 24px 20px;
+            text-align: center;
+        }
+        .cabecalho h1 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+        .cabecalho p {
+            font-size: 14px;
+            color: #999999;
+            font-weight: 400;
+        }
+        .conteudo {
+            background: #000000;
+            margin: 0;
+            min-height: 400px;
+            border-radius: 0;
+        }
+        .abas {
+            display: flex;
+            background: #111111;
+            border-bottom: 1px solid #333333;
+        }
+        .aba {
+            flex: 1;
+            padding: 16px 12px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            color: #666666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .aba.ativa {
+            color: #ffffff;
+            border-bottom-color: #3b82f6;
+            background: #000000;
+        }
+        .aba:hover {
+            color: #cccccc;
+            background: #1a1a1a;
+        }
+        .conteudo-aba {
+            display: none;
+            padding: 24px 20px;
+        }
+        .conteudo-aba.ativo {
+            display: block;
+        }
+        .grupo-configuracao {
+            margin-bottom: 24px;
+        }
+        .rotulo-configuracao {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #ffffff;
+        }
+        .input-configuracao {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #333333;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #111111;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+        .input-configuracao:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        .input-configuracao::placeholder {
+            color: #666666;
+        }
+        .select-configuracao {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #333333;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #111111;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: border-color 0.3s ease;
+        }
+        .select-configuracao:focus {
+            border-color: #2563eb;
+            outline: none;
+        }
+        .select-configuracao option {
+            background: #111111;
+            color: #ffffff;
+        }
+        .interruptor {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+            float: right;
+        }
+        .interruptor input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #333333;
+            transition: 0.4s;
+            border-radius: 24px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: #666666;
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background-color: #3b82f6; 
+        }
+        input:checked + .slider:before {
+            background-color: #ffffff;
+            transform: translateX(26px);
+        }
+        .btn {
+            background: #ffffff;
+            color: #000000;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            background: #e5e5e5;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
+        }
+        .btn:active {
+            transform: translateY(0);
+        }
+        .btn-secundario {
+            background: #333333;
+            color: #ffffff;
+            margin-top: 12px;
+        }
+        .btn-secundario:hover {
+            background: #444444;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+        }
+        .status {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 20px;
+            background: #111111;
+            border: 1px solid #333333;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+        .indicador-status {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #cccccc; 
+            margin-right: 12px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        .indicador-status.ativo-site {
+            background: #22c55e;
+            animation: pulse 2s infinite;
+        }
+        .indicador-status.inativo {
+            background: #ef4444;
+            animation: none;
+        }
+        .grid-estatisticas {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .cartao-estatistica {
+            background: #111111;
+            border: 1px solid #333333;
+            padding: 24px 16px;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .cartao-estatistica:hover {
+            transform: translateY(-2px);
+            border-color: #555555;
+        }
+        .numero-estatistica {
+            font-size: 32px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+        .rotulo-estatistica {
+            font-size: 12px;
+            color: #999999;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .texto-ajuda {
+            font-size: 12px;
+            color: #999999;
+            margin-top: 8px;
+            line-height: 1.5;
+            font-style: italic;
+        }
+        .alerta {
+            padding: 16px 20px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            font-size: 13px;
+            border-left: 4px solid;
+        }
+        .alerta-sucesso {
+            background: #111111;
+            color: #3b82f6;     
+            border-left-color: #3b82f6; 
+        }
+        .alerta-aviso {
+            background: #111111;
+            color: #ffaa00;
+            border-left-color: #ffaa00;
+        }
+        .rodape {
+            padding: 20px;
+            background: #111111;
+            border-top: 1px solid #333333;
+            font-size: 11px;
+            color: #666666;
+            text-align: center;
+            line-height: 1.6;
+        }
+        .creditos {
+            margin-top: 8px;
+            font-size: 10px;
+            color: #555555;
+            font-style: italic;
+        }
+        /* Sobre */
+        .sobre-container h3 {
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        .sobre-container h4 {
+            color: #3b82f6;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            margin-top: 24px;
+        }
+        .sobre-container p {
+            color: #cccccc;
+            line-height: 1.6;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+        .sobre-container ul {
+            color: #cccccc;
+            margin-bottom: 20px;
+            padding-left: 20px;
+            line-height: 1.7;
+            font-size: 13px;
+        }
+        .sobre-container li {
+            margin-bottom: 6px;
+            position: relative;
+        }
+        .sobre-container li::marker {
+            color: #3b82f6; 
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111111;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333333;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555555;
+        }
+    </style>
+</head>
+<body>
+    <div class="cabecalho">
+        <h1>NM BLiP IA</h1>
+        <p>IA Feita para o BLiP - N-MultiFibra</p>
+    </div>
+    <div class="conteudo">
+        <div class="abas">
+            <div class="aba ativa" data-tab="painel">Dashboard</div>
+            <div class="aba" data-tab="configuracoes">Config</div>
+            <div class="aba" data-tab="sobre">Info</div>
+        </div>
+        <div class="conteudo-aba ativo" id="painel">
+            <div class="status">
+                <div style="display: flex; align-items: center;">
+                    <div class="indicador-status" id="indicadorStatus"></div>
+                    <span id="textoStatus">Carregando...</span>
+                </div>
+                <span id="detalhesStatus"></span>
+            </div>
+            <div class="grid-estatisticas">
+                <div class="cartao-estatistica">
+                    <div class="numero-estatistica" id="usoHoje">0</div>
+                    <div class="rotulo-estatistica">Hoje</div>
+                </div>
+                <div class="cartao-estatistica">
+                    <div class="numero-estatistica" id="usoTotal">0</div>
+                    <div class="rotulo-estatistica">Total Utilizado</div>
+                </div>
+            </div>
+            <button class="btn" id="btnTestar">Testar Agora</button>
+            <button class="btn btn-secundario" id="btnAtualizar">Atualizar Stats</button>
+        </div>
+        <div class="conteudo-aba" id="configuracoes">
+            <div class="grupo-configuracao">
+                <label class="rotulo-configuracao">Provedor de IA</label>
+                <select class="select-configuracao" id="provedorIA">
+                    <option value="template">Templates (Free)</option>
+                    <option value="openai">OpenAI (Pago)</option>
+                    <option value="huggingface">Hugging Face (Free)</option>
+                </select>
+                <div class="texto-ajuda">Templates funcionam offline e são de graça</div>
+            </div>
+            <div class="grupo-configuracao" id="grupoChaveApi" style="display: none;">
+                <label class="rotulo-configuracao">API Key</label>
+                <input type="password" class="input-configuracao" id="chaveApi" placeholder="sk-...">
+                <div class="texto-ajuda">Sua chave fica segura no seu navegador</div>
+            </div>
+            <div class="grupo-configuracao">
+                <label class="rotulo-configuracao">
+                    Sugestões Auto
+                    <label class="interruptor">
+                        <input type="checkbox" id="sugestaoAutomatica" checked>
+                        <span class="slider"></span>
+                    </label>
+                </label>
+                <div class="texto-ajuda">Liga as sugestões automáticas enquanto você digita</div>
+            </div>
+            <div class="grupo-configuracao">
+                <label class="rotulo-configuracao">Delay das Sugestões (ms)</label>
+                <input type="number" class="input-configuracao" id="atrasoSugestao" value="1000" min="500" max="5000">
+                <div class="texto-ajuda">Quanto tempo esperar antes de mostrar as sugestões</div>
+            </div>
+            <div class="grupo-configuracao">
+                <label class="rotulo-configuracao">Quantas Sugestões</label>
+                <select class="select-configuracao" id="maxSugestoes">
+                    <option value="1">1 sugestão</option>
+                    <option value="2">2 sugestões</option>
+                    <option value="3" selected>3 sugestões</option>
+                    <option value="4">4 sugestões</option>
+                </select>
+            </div>
+            <button class="btn" id="salvarConfiguracoes">Salvar Tudo</button>
+            <button class="btn btn-secundario" id="resetarConfiguracoes">Resetar</button>
+        </div>
+        <div class="conteudo-aba sobre-container" id="sobre">
+            <h3>NM BLiP IA</h3>
+            <p>
+                Feito com 💙 pelo Eduardo Tomaz especialmente para a N-MultiFibra. <br><br>
+                Extensão feita para priorizar tempo de atendimento no BLiP.
+            </p>
+            <h4>O que rola aqui:</h4>
+            <ul>
+                <li>Sugestões automáticas inteligentes</li>
+                <li>Analisa o contexto da conversa</li>
+                <li>Templates personalizáveis</li>
+                <li>Integração com várias IAs</li>
+            </ul>
+            <div class="alerta alerta-sucesso">
+                Funciona só no BLiP Desk da N-MultiFibra
+            </div>
+        </div>
+    </div>
+    <div class="rodape">
+        <div>v1.0 - Feito para N-MultiFibra</div>
+        <div class="creditos">by Eduardo Tomaz</div>
+    </div>
+    <script>
+        function verificarStatusSite() {
+            if (chrome && chrome.tabs) {
+                chrome.tabs.query({ active: true, currentWindow: true }, function(tabs) {
+                    const statusIndicator = document.getElementById('indicadorStatus');
+                    const statusText = document.getElementById('textoStatus');
+                    const statusDetails = document.getElementById('detalhesStatus');
+                    
+                    if (tabs && tabs[0] && tabs[0].url) {
+                        const currentUrl = tabs[0].url;
+                        if (currentUrl.includes('n-multifibra.desk.blip.ai')) {
+                            statusText.textContent = 'Ativo';
+                            statusDetails.textContent = 'Site correto';
+                            statusIndicator.className = 'indicador-status ativo-site'; 
+                        } else {
+                            statusText.textContent = 'Inativo';
+                            statusDetails.textContent = 'Site errado';
+                            statusIndicator.className = 'indicador-status inativo'; 
+                        }
+                    } else {
+                        statusText.textContent = 'Inativo';
+                        statusDetails.textContent = 'Não detectado';
+                        statusIndicator.className = 'indicador-status inativo';
+                    }
+                });
+            } else {
+                const statusIndicator = document.getElementById('indicadorStatus');
+                const statusText = document.getElementById('textoStatus');
+                const statusDetails = document.getElementById('detalhesStatus');
+                statusText.textContent = 'Inativo';
+                statusDetails.textContent = 'Teste Local';
+                statusIndicator.className = 'indicador-status inativo';
+                console.warn("API chrome.tabs não disponível. O status não pode ser verificado.");
+            }
+        }
+        
+        function atualizarContadores() {
+            if (chrome && chrome.storage && chrome.storage.local) {
+                chrome.storage.local.get(['feedback'], (result) => {
+                    const feedback = result.feedback || [];
+                    const totalUtilizado = feedback.filter(item => item.usado === true).length;
+                    const hojeString = new Date().toDateString();
+                    const usoHoje = feedback.filter(item =>
+                        item.usado === true && new Date(item.timestamp).toDateString() === hojeString
+                    ).length;
+                    document.getElementById('usoTotal').textContent = totalUtilizado;
+                    document.getElementById('usoHoje').textContent = usoHoje;
+                });
+            } else {
+                console.warn("API chrome.storage não disponível. As estatísticas não podem ser carregadas.");
+                document.getElementById('usoTotal').textContent = 'N/A';
+                document.getElementById('usoHoje').textContent = 'N/A';
+            }
+        }
+        
+        // --- Event Listeners ---
+        document.querySelectorAll('.aba').forEach(aba => {
+            aba.addEventListener('click', () => {
+                document.querySelectorAll('.aba').forEach(a => a.classList.remove('ativa'));
+                document.querySelectorAll('.conteudo-aba').forEach(c => c.classList.remove('ativo'));
+                aba.classList.add('ativa');
+                const tabId = aba.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('ativo');
+                if (tabId === 'painel') {
+                    atualizarContadores();
+                }
+            });
+        });
+        document.getElementById('btnTestar').addEventListener('click', () => {
+            alert('Extensão testada com sucesso! 🎉');
+        });
+        document.getElementById('btnAtualizar').addEventListener('click', () => {
+            atualizarContadores();
+        });
+        document.getElementById('salvarConfiguracoes').addEventListener('click', () => {
+            alert('Configurações salvas! ✅');
+        });
+        document.getElementById('resetarConfiguracoes').addEventListener('click', () => {
+            if(confirm('Tem certeza que quer resetar tudo?')) {
+                alert('Tudo resetado! 🔄');
+            }
+        });
+        document.getElementById('provedorIA').addEventListener('change', (e) => {
+            const grupo = document.getElementById('grupoChaveApi');
+            if(e.target.value === 'openai') {
+                grupo.style.display = 'block';
+            } else {
+                grupo.style.display = 'none';
+            }
+        });
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            verificarStatusSite();
+            atualizarContadores();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+.ai-bolha-sugestao {
+  position: absolute;
+  background: #000000;
+  border: 1px solid #333333;
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  width: 320px;
+  max-width: 90vw;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  z-index: 999999;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.ai-bolha-sugestao.mostrar {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ai-cabecalho-sugestao {
+  display: flex;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #333333;
+  background: #111111;
+  color: white;
+  border-radius: 8px 8px 0 0;
+  position: relative;
+}
+
+.ai-icone {
+  font-size: 14px;
+  margin-right: 12px;
+}
+
+.ai-cabecalho-sugestao span:nth-child(2) {
+  font-weight: 600;
+  font-size: 14px;
+  flex: 1;
+  color: #ffffff;
+}
+
+.ai-botao-fechar {
+  background: none;
+  border: none;
+  color: #888888;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.ai-botao-fechar:hover {
+  color: #ffffff;
+  background: #333333;
+}
+
+.ai-lista-sugestoes {
+  padding: 12px;
+}
+
+.ai-item-sugestao {
+  padding: 32px 20px 16px 20px;
+  margin-bottom: 8px;
+  border: 1px solid #333333;
+  border-radius: 8px;
+  background: #111111;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative; 
+}
+
+.ai-item-sugestao:last-child {
+  margin-bottom: 0;
+}
+
+.ai-item-sugestao:hover {
+  background: #1a1a1a;
+  border-color: #444444;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.05);
+}
+
+.ai-fonte {
+  position: absolute; 
+  top: 8px;
+  left: 12px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #888888;
+  background-color: #1f1f1f;
+  padding: 3px 8px;
+  border-radius: 12px;
+  display: block !important;
+  opacity: 1 !important; 
+}
+
+.texto-sugestao {
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #ffffff;
+  font-weight: 400;
+  margin: 0;
+}
+
+.usar-sugestao-btn {
+  background: #ffffff;
+  color: #000000;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  font-family: 'Inter', sans-serif;
+}
+
+.usar-sugestao-btn:hover {
+  background: #f0f0f0;
+  transform: scale(1.05);
+}
+
+.usar-sugestao-btn:active {
+  transform: scale(0.95);
+}
+
+@keyframes deslizarParaDentro {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ai-item-sugestao {
+  animation: deslizarParaDentro 0.3s ease forwards;
+}
+
+.ai-item-sugestao:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.ai-item-sugestao:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.ai-item-sugestao:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+@media (max-width: 768px) {
+  .ai-bolha-sugestao {
+    width: 280px;
+    left: 10px !important;
+    right: 10px !important;
+    margin: 0 auto;
+  }
+}
+
+.ai-bolha-sugestao::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 20px;
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 5px solid #000000;
+}
+
+.ai-sugestao-carregando {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: #888888;
+}
+
+.ai-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #333333;
+  border-top: 2px solid #ffffff;
+  border-radius: 50%;
+  animation: girar 1s linear infinite;
+  margin-right: 10px;
+}
+
+@keyframes girar {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.ai-lista-sugestoes::-webkit-scrollbar {
+  width: 4px;
+}
+
+.ai-lista-sugestoes::-webkit-scrollbar-track {
+  background: #111111;
+}
+
+.ai-lista-sugestoes::-webkit-scrollbar-thumb {
+  background: #333333;
+  border-radius: 2px;
+}
+
+.ai-lista-sugestoes::-webkit-scrollbar-thumb:hover {
+  background: #444444;
+}
